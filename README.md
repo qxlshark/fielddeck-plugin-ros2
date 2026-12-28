@@ -2,6 +2,24 @@
 
 基于 **Fielddeck Plugin API 2** 的独立外部 ROS 2 插件仓库（兼容 `fielddeck >= 0.3.0`，当前版本 `0.3.0`）。提供 ROS 2 遥测接入、点云与代价图二进制打包（`FDP1`）、独立 WebSocket 二进制视频流（H.264 / JPEG）、键鼠/手柄运动控制、仓库仿真器、体素建图节点与 Jetson 无头 EGL/NVENC 原生仿真相机。
 
+## 画廊 / Gallery
+
+![fielddeck-plugin-ros2 Visual Gallery](gallery/showcase.png)
+
+<details>
+<summary>查看全部 6 张全分辨率原图（16:9 / 21:9 / 9:16 / 32:9 / 4:3 · 深浅双色）</summary>
+
+| 编号 | 比例 | 主题 | 场景说明 | 原图 |
+| --- | --- | --- | --- | --- |
+| **a** | 16:9 | 深色 | ROS 2 运行总览（三维体素点云地图、`/video` 前视相机流、全局代价图与键盘速度遥控） | [a-dark-16x9-ros2-overview.png](gallery/a-dark-16x9-ros2-overview.png) |
+| **b** | 21:9 | 浅色 | 导航与输入调试工作台（全局点云、全局/局部代价图与手柄/键盘双输入监视器） | [b-light-21x9-ros2-nav-input.png](gallery/b-light-21x9-ros2-nav-input.png) |
+| **c** | 9:16 | 深色 | 移动终端竖屏现场巡检栈（前视相机实时画面、局部滚动代价图与键鼠急停遥控） | [c-dark-9x16-ros2-portrait.png](gallery/c-dark-9x16-ros2-portrait.png) |
+| **d** | 32:9 | 深色 | 全景机器人监控与调试墙（点云、前视相机、全局代价图、GDB-TUI 源码断点与 htop） | [d-dark-32x9-ros2-ultrawide-gdb.png](gallery/d-dark-32x9-ros2-ultrawide-gdb.png) |
+| **e** | 4:3 | 深色 | 4:3 工程联调站（实时激光扫描点云、全局三维地图与 C++ 体素建图节点 GDB-TUI 断点） | [e-dark-4x3-ros2-lidar-gdb.png](gallery/e-dark-4x3-ros2-lidar-gdb.png) |
+| **f** | 16:9 | 浅色 | 导航双代价图底板叠加置顶浮动前视相机（Pin）与浮动键盘遥控窗格 | [f-light-16x9-ros2-floating-camera.png](gallery/f-light-16x9-ros2-floating-camera.png) |
+
+</details>
+
 ## 功能概览
 
 - **8 类可视化与控制窗口**：全局点云地图（`map3d`）、雷达扫描（`lidar`）、全局/局部代价地图（`globalCost` / `localCost`）、前视相机（`camera`）、GNSS 定位（`gps`）、键盘遥控（`keyboard`）与手柄输入（`gamepad`），附带「运行总览」「导航与建图」「输入调试」3 套预设画布。
