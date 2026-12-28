@@ -1,0 +1,26 @@
+/* The input service outlives these two diagnostic panes. Change density in
+   place so resizing a live controller never interrupts a held key. */
+[data-type=gamepad] .input-strip {min-width:0;gap:12px}
+[data-type=gamepad] [data-pad-status] {display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-type=gamepad] .input-strip code {flex:none}
+.ros2-pad-summary {display:none}
+[data-type=gamepad] [data-detail=summary] :is(.pad-note,.pad-buttons,.input-strip code,.triggers b) {display:none}
+[data-type=gamepad] [data-detail=summary] .ros2-pad-summary {
+  display:block;font-size:11px;color:var(--muted);padding:5px 10px;
+  border-top:1px solid var(--line2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;
+}
+[data-type=gamepad] [data-detail=summary] .input-strip {padding:6px 10px 0}
+[data-type=gamepad] [data-detail=summary] .pad-visual {
+  min-height:70px;gap:10px;padding:6px 10px;justify-content:space-evenly;flex-wrap:wrap;
+}
+[data-type=gamepad] [data-detail=summary] .stick {width:42px;height:42px;margin:0 auto 2px}
+[data-type=gamepad] [data-detail=summary] .pad-visual small {font-size:10px;white-space:nowrap}
+[data-type=gamepad] [data-detail=summary] .triggers {gap:5px}
+[data-type=keyboard] [data-detail=summary] :is(.input-strip,.key-matrix small) {display:none}
+[data-type=keyboard] [data-detail=summary] .keyboard-body {flex-wrap:wrap;gap:6px;justify-content:space-evenly;padding:6px 8px}
+[data-type=keyboard] [data-detail=summary] .key-matrix {gap:10px}
+[data-type=keyboard] [data-detail=summary] .cmd-values {gap:10px;align-items:baseline;border:0;padding:0;flex-direction:row}
+[data-type=keyboard] [data-detail=summary] .cmd-values b {font-size:17px}
+[data-type=keyboard] [data-detail=summary] .input-foot {padding:4px 9px}
+[data-type=keyboard] [data-detail=summary] .keycap {min-width:24px;height:22px;font-size:11px}
+[data-type=keyboard] [data-detail=summary] .input-foot .keycap {height:19px}

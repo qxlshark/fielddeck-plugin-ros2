@@ -1,0 +1,18 @@
+[Unit]
+Description=Fielddeck ROS 2 Warehouse Simulator
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/fielddeck-plugin-ros2
+EnvironmentFile=-%h/.config/fielddeck/environment
+ExecStart=/bin/bash %h/fielddeck-plugin-ros2/scripts/run-sim.sh
+Restart=always
+RestartSec=3s
+TimeoutStopSec=8s
+KillSignal=SIGINT
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

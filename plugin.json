@@ -1,0 +1,19 @@
+{
+  "id": "ros2",
+  "version": "0.3.0",
+  "apiVersion": 2,
+  "scope": "both",
+  "title": "ROS 2",
+  "description": "ROS 2 遥测、点云与代价图二进制打包、视频流、运动控制与仿真工具",
+  "requires": [],
+  "externalRequirements": [
+    {
+      "name": "ROS 2 (rclpy)",
+      "check": "module:rclpy",
+      "hint": "请在目标主机安装并 source ROS 2 环境后再启用 ros2 插件"
+    }
+  ],
+  "serverEntry": "server/__init__.py",
+  "clientDir": "web",
+  "clientEntry": "index.js"
+}

@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {unpack} from '../web/samples.js';
+
+const bytes=new Uint8Array(new Int32Array([-1215,345,480,620,0,987,1000,24000]).buffer);
+const meta={key:'map3d',encoding:'xyzi-milli-i32',count:2,total:3,stamp:12};
+const data=unpack(meta,bytes);
+assert.deepEqual(data.points,[[-1.215,.48,0,1],[.345,.62,.987,24]]);
+const repeated=unpack({...meta,stamp:13},bytes.slice(),{bytes,data});
+assert.equal(repeated.stamp,13);
+assert.equal(data.points,repeated.points);
+assert.equal(unpack({...meta,total:1},bytes),undefined);
+assert.equal(unpack(meta,bytes.slice(1)),undefined);
+const far=new Uint8Array(new Float64Array([4000001,-5000000,.5,2.6]).buffer);
+assert.deepEqual(unpack({...meta,encoding:'xyzi-f64',count:1},far).points,[[4000001,-5000000,.5,2.6]]);
+const grid={key:'localCost',encoding:'grid-i8',origin:[0,1,0],width:5,height:1,resolution:.1};
+const cells=new Uint8Array([255,0,1,2,100]),map=unpack(grid,cells);
+assert.deepEqual([...map.cells],[-1,0,1,2,100]);
+const next=cells.slice();next[4]=10;
+assert.equal(unpack(grid,next,{bytes:cells,data:map}).cells[4],10);
+assert.equal(unpack({...grid,height:2},cells),undefined);
+assert.equal(unpack({...grid,key:'gps'},cells),undefined);
+console.log('PASS: point and grid samples, same data with fresh timestamps, signed grids and bounds');
